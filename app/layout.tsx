@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import Measure from "@/components/Measure";
 import { GOOGLE_PROFILE_URL } from "@/components/reviews";
+import { COMPANY } from "@/lib/company";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
@@ -58,6 +59,8 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "APUS Wellness & Spa",
+  legalName: COMPANY.name,
+  taxID: COMPANY.cui,
   url: "https://apuswellness.ro",
   description:
     "Închiriere jacuzzi mobil de 9 persoane în zona Huedin, jud. Cluj: noi livrăm, montăm, umplem cu apă și încălzim cu GPL.",

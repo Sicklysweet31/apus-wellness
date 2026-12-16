@@ -87,6 +87,41 @@
   background: rgba(196, 135, 58, 0.08);
 }
 
+.company {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-large);
+  padding: 0 var(--space-xl) var(--space-xl);
+}
+
+.companyData {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-style: normal;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-warm-stone);
+}
+
+.companyData strong {
+  font-weight: 400;
+  color: var(--color-mist);
+}
+
+.companyData a:hover,
+.companyData a:focus-visible {
+  color: var(--color-sunset-gold);
+}
+
+.sal {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
 .bottom {
   border-top: 1px solid rgba(139, 115, 85, 0.1);
   padding: 1.25rem var(--space-xl);
@@ -127,6 +162,7 @@
   .top { grid-template-columns: 1fr; padding: var(--space-xl) var(--space-medium); }
   .colRight { align-items: flex-start; }
   .footerNav { justify-content: flex-start; }
+  .company { flex-direction: column; align-items: flex-start; padding: 0 var(--space-medium) var(--space-xl); }
   .bottom { padding: 1.25rem var(--space-medium); flex-direction: column; gap: 0.75rem; }
   .legal { margin-left: 0; }
 }

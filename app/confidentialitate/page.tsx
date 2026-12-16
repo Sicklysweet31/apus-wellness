@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CookieButton from "@/components/CookieButton";
 import styles from "./page.module.css";
+import { COMPANY } from "@/lib/company";
 
-// Plain facts about what the site collects. Draft for Mark (2026-11-26): the
-// company's registration number and address go here once the ONRC papers arrive.
+// Plain facts about what the site collects. The company data comes from lib/company.ts.
 
 export const metadata: Metadata = {
   title: "Confidențialitate | APUS Wellness & Spa",
@@ -20,12 +20,14 @@ export default function Privacy() {
       </Link>
 
       <h1 className={styles.title}>Confidențialitate</h1>
-      <p className={styles.updated}>Actualizat pe 26 noiembrie 2026</p>
+      <p className={styles.updated}>Actualizat pe 16 decembrie 2026</p>
 
       <section className={styles.block}>
         <h2>Cine suntem</h2>
         <p>
-          Site-ul este al APUS Wellness SRL (APUS Wellness &amp; Spa), din zona Huedin, județul Cluj.
+          Site-ul este al {COMPANY.name} (APUS Wellness &amp; Spa), CUI {COMPANY.cui}, nr. registrul
+          comerțului {COMPANY.register}, cu sediul în {COMPANY.office}. Firma răspunde de datele pe
+          care ni le trimiteți.
           Ne găsiți la telefon sau pe WhatsApp, la{" "}
           <a href="tel:+40744244255">+40 744 244 255</a>.
         </p>
