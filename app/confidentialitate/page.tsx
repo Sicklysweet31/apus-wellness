@@ -20,13 +20,13 @@ export default function Privacy() {
       </Link>
 
       <h1 className={styles.title}>Confidențialitate</h1>
-      <p className={styles.updated}>Actualizat pe 16 decembrie 2026</p>
+      <p className={styles.updated}>Actualizat pe 22 decembrie 2026</p>
 
       <section className={styles.block}>
         <h2>Cine suntem</h2>
         <p>
           Site-ul este al {COMPANY.name} (APUS Wellness &amp; Spa), CUI {COMPANY.cui}, nr. registrul
-          comerțului {COMPANY.register}, cu sediul în {COMPANY.office}. Firma răspunde de datele pe
+          comerțului {COMPANY.register}, cu sediul în {COMPANY.office}, capital social {COMPANY.capital}. Firma răspunde de datele pe
           care ni le trimiteți.
           Ne găsiți la telefon sau pe WhatsApp, la{" "}
           <a href="tel:+40744244255">+40 744 244 255</a>.

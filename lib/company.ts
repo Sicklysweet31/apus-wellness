@@ -1,5 +1,6 @@
 // The company's public data, one source for the footer, the privacy page and the schema.
 // Shown by law on the site: Legea 31/1990 art. 74 (1), (3), (5) and Legea 365/2002 art. 5.
+// The capital is on the privacy page only, not in the footer (Mark, 2026-12-22); the law asks for it on the site.
 export const COMPANY = {
   name: "APUSWELLNESS S.R.L.",
   cui: "55867680",

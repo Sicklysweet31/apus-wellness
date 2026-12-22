@@ -37,7 +37,6 @@ export default function Footer() {
           <strong>{COMPANY.name}</strong>
           <span>CUI {COMPANY.cui}, nr. registrul comerțului {COMPANY.register}</span>
           <span>Sediul social: {COMPANY.office}</span>
-          <span>Capital social: {COMPANY.capital}</span>
           <span>
             Telefon: <a href={CALL_HREF}>{COMPANY.phone}</a>
           </span>
