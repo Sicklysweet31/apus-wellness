@@ -115,6 +115,16 @@ export default function Pricing({ lang }: { lang: Lang }) {
             </motion.div>
           ))}
         </div>
+
+        <motion.p
+          className={styles.note}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          {t.note}
+        </motion.p>
       </div>
     </section>
   );

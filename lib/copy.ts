@@ -223,6 +223,7 @@ const ro = {
     recommended: "Recomandat pentru",
     includes: "Include",
     ask: "Întrebați de o dată",
+    note: "Peste 30 km de Huedin, transportul se plătește separat. Vă spunem cât, înainte să rezervați.",
     plans: roPlans,
   },
   needs: {
@@ -394,6 +395,7 @@ const hu: Copy = {
     recommended: "Erre ajánljuk",
     includes: "Benne van",
     ask: "Időpontot kérek",
+    note: "Bánffyhunyadtól 30 km-en túl a szállítás külön fizetendő. Az összeget foglalás előtt megmondjuk.",
     plans: huPlans,
   },
   needs: {
