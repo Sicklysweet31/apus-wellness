@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./Testimonials.module.css";
 import type { Review } from "./reviews";
+import { COPY, type Lang } from "@/lib/copy";
 
 /*
  * RECENZII — toate recenziile cu text de pe profilul Google, nefiltrate,
@@ -15,9 +16,9 @@ const langLabel = (lang: string) => (lang ? lang.slice(0, 2).toUpperCase() : "")
 
 const LONG_TEXT = 260;
 
-function Stars({ count, size = 14 }: { count: number; size?: number }) {
+function Stars({ lang, count, size = 14 }: { lang: Lang; count: number; size?: number }) {
   return (
-    <span className={styles.stars} aria-label={`${count} din 5 stele`} role="img">
+    <span className={styles.stars} aria-label={COPY[lang].reviews.stars(count)} role="img">
       {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
@@ -35,20 +36,23 @@ function Stars({ count, size = 14 }: { count: number; size?: number }) {
 }
 
 function ReviewCard({
+  lang,
   review,
   hidden,
   onToggle,
 }: {
+  lang: Lang;
   review: Review;
   hidden?: boolean;
   onToggle: (open: boolean) => void;
 }) {
+  const t = COPY[lang].reviews;
   const [open, setOpen] = useState(false);
   const isLong = review.text.length > LONG_TEXT;
 
   return (
     <figure className={styles.card} aria-hidden={hidden || undefined}>
-      <Stars count={review.stars} />
+      <Stars lang={lang} count={review.stars} />
       <blockquote
         className={`${styles.text} ${isLong && !open ? styles.clamped : ""}`}
         lang={review.lang}
@@ -65,7 +69,7 @@ function ReviewCard({
             onToggle(!open);
           }}
         >
-          {open ? "Mai puțin" : "Citește tot"}
+          {open ? t.less : t.more}
         </button>
       )}
       <figcaption className={styles.source}>
@@ -84,7 +88,7 @@ function ReviewCard({
         <span className={styles.sourceText}>
           {review.name && <span className={styles.name}>{review.name}</span>}
           <span className={styles.sourceMeta}>
-            {[review.name ? "Google" : "Recenzie Google", langLabel(review.lang)]
+            {[review.name ? "Google" : t.unnamed, langLabel(review.lang)]
               .filter(Boolean)
               .join(" · ")}
           </span>
@@ -95,16 +99,19 @@ function ReviewCard({
 }
 
 export default function Testimonials({
+  lang,
   reviews,
   total,
   average: averageRating,
   profileUrl,
 }: {
+  lang: Lang;
   reviews: Review[];
   total: number;
   average: number;
   profileUrl: string;
 }) {
+  const t = COPY[lang].reviews;
   const [openCount, setOpenCount] = useState(0);
   const [touchPaused, setTouchPaused] = useState(false);
 
@@ -125,7 +132,7 @@ export default function Testimonials({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
           >
-            Recenzii
+            {t.label}
           </motion.span>
           <motion.h2
             className={styles.title}
@@ -134,7 +141,7 @@ export default function Testimonials({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Serile lor, în cuvintele lor.
+            {t.title}
           </motion.h2>
         </div>
 
@@ -149,8 +156,8 @@ export default function Testimonials({
           transition={{ duration: 0.7, delay: 0.2 }}
         >
           <span className={styles.ratingNumber}>{average}</span>
-          <Stars count={Math.round(averageRating)} size={18} />
-          <span className={styles.ratingCount}>{total} recenzii pe Google</span>
+          <Stars lang={lang} count={Math.round(averageRating)} size={18} />
+          <span className={styles.ratingCount}>{t.count(total)}</span>
         </motion.a>
       </div>
 
@@ -164,19 +171,19 @@ export default function Testimonials({
           style={{ animationDuration: `${reviews.length * 9}s` }}
         >
           {reviews.map((r, i) => (
-            <ReviewCard key={`a${i}`} review={r} onToggle={onToggle} />
+            <ReviewCard key={`a${i}`} lang={lang} review={r} onToggle={onToggle} />
           ))}
           {reviews.map((r, i) => (
-            <ReviewCard key={`b${i}`} review={r} hidden onToggle={onToggle} />
+            <ReviewCard key={`b${i}`} lang={lang} review={r} hidden onToggle={onToggle} />
           ))}
         </div>
       </div>
 
       <div className={styles.inner}>
         <p className={styles.note}>
-          Toate recenziile cu text de pe profilul nostru Google, nefiltrate, în limba în care au fost scrise.{" "}
+          {t.note}{" "}
           <a href={profileUrl} target="_blank" rel="noopener noreferrer" className={styles.noteLink}>
-            Vezi-le pe Google
+            {t.see}
           </a>
         </p>
       </div>

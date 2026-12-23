@@ -5,6 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import { motion, MotionConfig } from "framer-motion";
 import styles from "./Gallery.module.css";
 import { track } from "@/lib/clarity";
+import { COPY, type Copy, type Lang } from "@/lib/copy";
 import drumPadureImg from "@/public/images/story-drum.webp";
 import searaAlbastraImg from "@/public/images/album/seara-albastra.webp";
 import cabanaToamnaImg from "@/public/images/album/cabana-toamna.webp";
@@ -23,12 +24,12 @@ import varaBuleImg from "@/public/images/album/vara-bule.webp";
 // the others as small thumbnails that slide in when the chapter comes into view;
 // any photo opens the full-screen viewer, which browses all of them.
 
-type Shot = { img: StaticImageData; alt: string };
+// The words are in lib/copy.ts, by chapter and by the picture's key.
+
+type Shot = { img: StaticImageData; key: keyof Copy["gallery"]["alt"] };
 
 type Chapter = {
   numeral: string;
-  title: string;
-  line: string;
   shape: "portrait" | "landscape";
   lead: Shot;
   rest: Shot[];
@@ -37,80 +38,38 @@ type Chapter = {
 const chapters: Chapter[] = [
   {
     numeral: "I",
-    title: "Seara",
-    line: "Restul serii e al vostru.",
     shape: "portrait",
-    lead: {
-      img: searaAlbastraImg,
-      alt: "Jacuzzi cu apa albastră și abur la ora albastră, în curtea unei pensiuni, cu turla bisericii din sat luminată în spate",
-    },
+    lead: { img: searaAlbastraImg, key: "searaAlbastra" },
     rest: [
-      {
-        img: apusPergolaImg,
-        alt: "Jacuzzi cu apa limpede sub o pergolă de lemn, la apus",
-      },
-      {
-        img: searaFelinarImg,
-        alt: "Jacuzzi luminat albastru la căderea serii, cu un copac desfrunzit și un felinar de stradă în sat",
-      },
-      {
-        img: searaBraziImg,
-        alt: "Jacuzzi cu apa portocalie noaptea, sub brazi înalți",
-      },
+      { img: apusPergolaImg, key: "apusPergola" },
+      { img: searaFelinarImg, key: "searaFelinar" },
+      { img: searaBraziImg, key: "searaBrazi" },
     ],
   },
   {
     numeral: "II",
-    title: "Locul",
-    line: "Apa la 38°, fără lemne și fără foc.",
     shape: "landscape",
-    lead: {
-      img: cabanaToamnaImg,
-      alt: "Jacuzzi deschis cu jeturile pornite în fața unei cabane, între mesteceni aurii, toamna",
-    },
+    lead: { img: cabanaToamnaImg, key: "cabanaToamna" },
     rest: [
-      {
-        img: varaCampImg,
-        alt: "Jacuzzi cu apa albastră și jeturile pornite, vara, cu un gard de tuia și dealuri întinse în spate",
-      },
-      {
-        img: buleUmbrelaImg,
-        alt: "Apa cu bule în jacuzzi, sub umbrelă, cu pridvorul cabanei și copaci aurii în spate",
-      },
-      {
-        img: varaBuleImg,
-        alt: "Apa cu bule în jacuzzi, vara, cu tuia și câmpul întins în spate",
-      },
+      { img: varaCampImg, key: "varaCamp" },
+      { img: buleUmbrelaImg, key: "buleUmbrela" },
+      { img: varaBuleImg, key: "varaBule" },
     ],
   },
   {
     numeral: "III",
-    title: "Drumul",
-    line: "Livrăm oriunde vă duce drumul.",
     shape: "portrait",
-    lead: {
-      img: artarRosuImg,
-      alt: "Remorca cu jacuzzi-ul în curtea unei vile, cu câteva frunze roșii de arțar în prim-plan",
-    },
+    lead: { img: artarRosuImg, key: "artarRosu" },
     rest: [
-      {
-        img: drumMunteImg,
-        alt: "Land Rover-ul tractând remorca cu jacuzzi-ul pe un drum de țară, cu lan de porumb și munți în spate",
-      },
-      {
-        img: sosireCabanaImg,
-        alt: "Land Rover-ul și remorca cu jacuzzi-ul, ajunse pe gazonul din fața cabanei",
-      },
-      {
-        img: drumPadureImg,
-        alt: "Mașină tractând remorca cu jacuzzi-ul APUS peste un pod, pe un drum forestier din Munții Apuseni",
-      },
+      { img: drumMunteImg, key: "drumMunte" },
+      { img: sosireCabanaImg, key: "sosireCabana" },
+      { img: drumPadureImg, key: "drumPadure" },
     ],
   },
 ];
 
 // The viewer's list: chapter by chapter, the big photo first.
-const all = chapters.flatMap((c) => [c.lead, ...c.rest].map((shot) => ({ ...shot, chapter: c.title })));
+const all = chapters.flatMap((c, i) => [c.lead, ...c.rest].map((shot) => ({ ...shot, chapter: i })));
 const firstOf = chapters.map((_, i) =>
   chapters.slice(0, i).reduce((n, c) => n + 1 + c.rest.length, 0),
 );
@@ -133,7 +92,8 @@ function Arrow({ flip }: { flip?: boolean }) {
   );
 }
 
-export default function Gallery() {
+export default function Gallery({ lang }: { lang: Lang }) {
+  const t = COPY[lang].gallery;
   const [current, setCurrent] = useState<number | null>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -191,7 +151,7 @@ export default function Gallery() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6 }}
             >
-              În imagini
+              {t.label}
             </motion.span>
             <motion.h2
               className={styles.title}
@@ -200,14 +160,14 @@ export default function Gallery() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              Voi alegeți locul. <em>Noi aducem restul.</em>
+              {t.title} <em>{t.titleEm}</em>
             </motion.h2>
           </div>
 
           <div className={styles.chapters}>
             {chapters.map((chapter, i) => (
               <article
-                key={chapter.title}
+                key={chapter.numeral}
                 className={`${styles.chapter} ${
                   chapter.shape === "portrait" ? styles.portrait : styles.landscape
                 } ${i % 2 === 1 ? styles.flip : ""}`}
@@ -216,9 +176,9 @@ export default function Gallery() {
                   <span className={styles.numeral} aria-hidden="true">
                     {chapter.numeral}
                   </span>
-                  <h3 className={styles.chapterTitle}>{chapter.title}</h3>
+                  <h3 className={styles.chapterTitle}>{t.chapters[i].title}</h3>
                   <span className={styles.rule} aria-hidden="true" />
-                  <p className={styles.line}>{chapter.line}</p>
+                  <p className={styles.line}>{t.chapters[i].line}</p>
                 </header>
 
                 <div className={styles.media}>
@@ -230,7 +190,7 @@ export default function Gallery() {
                   >
                     <Image
                       src={chapter.lead.img}
-                      alt={chapter.lead.alt}
+                      alt={t.alt[chapter.lead.key]}
                       fill
                       placeholder="blur"
                       sizes="(max-width: 768px) 100vw, 620px"
@@ -255,7 +215,7 @@ export default function Gallery() {
                         >
                           <Image
                             src={thumb.img}
-                            alt={thumb.alt}
+                            alt={t.alt[thumb.key]}
                             fill
                             placeholder="blur"
                             sizes="(max-width: 768px) 30vw, 200px"
@@ -274,7 +234,7 @@ export default function Gallery() {
         <dialog
           ref={viewer}
           className={styles.viewer}
-          aria-label="Pozele APUS, pe tot ecranul"
+          aria-label={t.viewer}
           onClose={onClosed}
           onClick={(e) => {
             const target = e.target as HTMLElement;
@@ -289,7 +249,7 @@ export default function Gallery() {
         >
           {shot && (
             <>
-              <button type="button" className={styles.close} onClick={close} aria-label="Închide">
+              <button type="button" className={styles.close} onClick={close} aria-label={t.close}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -298,7 +258,7 @@ export default function Gallery() {
                 <Image
                   key={shot.img.src}
                   src={shot.img}
-                  alt={shot.alt}
+                  alt={t.alt[shot.key]}
                   placeholder="blur"
                   sizes="92vw"
                   className={styles.full}
@@ -308,7 +268,7 @@ export default function Gallery() {
                 type="button"
                 className={`${styles.nav} ${styles.prev}`}
                 onClick={() => step(-1)}
-                aria-label="Poza anterioară"
+                aria-label={t.prev}
               >
                 <Arrow />
               </button>
@@ -316,14 +276,14 @@ export default function Gallery() {
                 type="button"
                 className={`${styles.nav} ${styles.next}`}
                 onClick={() => step(1)}
-                aria-label="Poza următoare"
+                aria-label={t.next}
               >
                 <Arrow flip />
               </button>
               <p className={styles.foot}>
-                <span className={styles.where}>{shot.chapter}</span>
+                <span className={styles.where}>{t.chapters[shot.chapter].title}</span>
                 <span className={styles.count}>
-                  {(current ?? 0) + 1} din {all.length}
+                  {t.count((current ?? 0) + 1, all.length)}
                 </span>
               </p>
             </>

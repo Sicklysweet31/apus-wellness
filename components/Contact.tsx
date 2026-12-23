@@ -3,18 +3,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Contact.module.css";
-import { CALL_HREF, WHATSAPP_HREF } from "@/lib/contact";
+import { CALL_HREF, whatsappHref } from "@/lib/contact";
 import { track } from "@/lib/clarity";
+import { COPY, type Lang } from "@/lib/copy";
 
-const contacts = [
+const contacts = (lang: Lang) => [
   { name: "Mark", number: "+40 744 244 255", tel: "tel:+40744244255" },
-  { name: "Istvan", number: "+40 752 344 744", tel: "tel:+40752344744" },
+  { name: COPY[lang].contact.second, number: "+40 752 344 744", tel: "tel:+40752344744" },
 ];
 
-const socials = [
+const socials = (lang: Lang) => [
   {
     name: "WhatsApp",
-    href: WHATSAPP_HREF,
+    href: whatsappHref(lang),
     icon: (
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -44,15 +45,16 @@ const socials = [
 ];
 
 const fields = [
-  { key: "name", label: "Nume", type: "text", placeholder: "Numele vostru" },
-  { key: "phone", label: "Telefon (WhatsApp)", type: "tel", placeholder: "+40 7XX XXX XXX" },
-  { key: "location", label: "Localitatea", type: "text", placeholder: "ex. Mărișel" },
-  { key: "period", label: "Data dorită", type: "text", placeholder: "ex. 11–13 decembrie" },
-];
+  { key: "name", type: "text" },
+  { key: "phone", type: "tel" },
+  { key: "location", type: "text" },
+  { key: "period", type: "text" },
+] as const;
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-export default function Contact() {
+export default function Contact({ lang }: { lang: Lang }) {
+  const { contact: t, call, write } = COPY[lang];
   const [values, setValues] = useState({
     name: "",
     phone: "",
@@ -78,7 +80,7 @@ export default function Contact() {
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
-      setErrorMsg("Formularul nu este configurat încă. Sunați-ne direct.");
+      setErrorMsg(t.notSet);
       setFormState("error");
       return;
     }
@@ -90,9 +92,10 @@ export default function Contact() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        // Mark reads this e-mail, so its field names stay in Romanian on both pages.
         body: JSON.stringify({
           access_key: accessKey,
-          subject: `Rezervare nouă APUS — ${values.period}`,
+          subject: t.subject(values.period),
           from_name: "APUS Wellness & Spa",
           Nume: values.name,
           Telefon: values.phone,
@@ -108,11 +111,11 @@ export default function Contact() {
         track("formular_trimis");
         setValues({ name: "", phone: "", location: "", period: "", company: "" });
       } else {
-        setErrorMsg("A apărut o eroare. Încercați din nou.");
+        setErrorMsg(t.failed);
         setFormState("error");
       }
     } catch {
-      setErrorMsg("Nu am putut trimite mesajul. Verificați conexiunea.");
+      setErrorMsg(t.offline);
       setFormState("error");
     }
   }
@@ -128,7 +131,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           style={{ display: "block", marginBottom: "1.5rem" }}
         >
-          Contact
+          {t.label}
         </motion.span>
 
         <motion.h2
@@ -138,7 +141,7 @@ export default function Contact() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, delay: 0.1 }}
         >
-          Spuneți-ne despre seara voastră.
+          {t.title}
         </motion.h2>
 
         <motion.p
@@ -148,25 +151,25 @@ export default function Contact() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Ne trebuie doar data și locul.
-          <br />Restul facem noi.
+          {t.sub[0]}
+          <br />{t.sub[1]}
         </motion.p>
 
         <div className={styles.direct}>
           <a href={CALL_HREF} className="btn-filled-gold">
-            Sunați-ne
+            {call}
           </a>
           <a
-            href={WHATSAPP_HREF}
+            href={whatsappHref(lang)}
             className="btn-outline-gold"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Scrieți pe WhatsApp
+            {write}
           </a>
         </div>
 
-        <p className={styles.orForm}>Sau lăsați-ne datele și vă sunăm noi:</p>
+        <p className={styles.orForm}>{t.orForm}</p>
 
         <AnimatePresence mode="wait">
           {formState === "success" ? (
@@ -178,7 +181,7 @@ export default function Contact() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span>Mulțumim. Vă sunăm noi.</span>
+              <span>{t.sent}</span>
             </motion.div>
           ) : (
             <motion.form
@@ -208,14 +211,14 @@ export default function Contact() {
               {fields.map((field) => (
                 <div key={field.key} className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor={`contact-${field.key}`}>
-                    {field.label}
+                    {t.fields[field.key].label}
                   </label>
                   <input
                     id={`contact-${field.key}`}
                     type={field.type}
-                    placeholder={field.placeholder}
+                    placeholder={t.fields[field.key].placeholder}
                     className={styles.input}
-                    value={values[field.key as keyof typeof values]}
+                    value={values[field.key]}
                     onChange={(e) =>
                       setValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                     }
@@ -234,11 +237,11 @@ export default function Contact() {
                 className={`btn-filled-gold ${styles.submitBtn}`}
                 disabled={formState === "loading"}
               >
-                {formState === "loading" ? "Se trimite..." : "Verifică Disponibilitatea"}
+                {formState === "loading" ? t.sending : t.submit}
               </button>
 
               <p className={styles.microCopy}>
-                Vă sunăm ca să vă spunem dacă data e liberă și ce trebuie pregătit.
+                {t.micro}
               </p>
             </motion.form>
           )}
@@ -252,9 +255,9 @@ export default function Contact() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <span className={styles.phoneLabel}>Telefoanele noastre:</span>
+          <span className={styles.phoneLabel}>{t.phones}</span>
           <div className={styles.phoneNumbers}>
-            {contacts.map((c) => (
+            {contacts(lang).map((c) => (
               <div key={c.name} className={styles.phoneEntry}>
                 <span className={styles.personName}>{c.name}</span>
                 <a href={c.tel} className={styles.phone}>{c.number}</a>
@@ -263,7 +266,7 @@ export default function Contact() {
           </div>
 
           <div className={styles.socials}>
-            {socials.map((social) => (
+            {socials(lang).map((social) => (
               <a
                 key={social.name}
                 href={social.href}

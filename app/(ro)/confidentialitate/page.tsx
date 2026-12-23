@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CookieButton from "@/components/CookieButton";
-import styles from "./page.module.css";
+import styles from "@/components/TextPage.module.css";
 import { COMPANY } from "@/lib/company";
+import { PRIVACY } from "@/lib/copy";
+import { languages } from "@/lib/meta";
 
 // Plain facts about what the site collects. The company data comes from lib/company.ts.
+// The same text in Hungarian: app/(hu)/hu/adatvedelem/page.tsx. A change here goes there too.
 
 export const metadata: Metadata = {
   title: "Confidențialitate | APUS Wellness & Spa",
   description: "Ce date strânge site-ul APUS Wellness & Spa, de ce și cum vă schimbați alegerea.",
-  alternates: { canonical: "/confidentialitate" },
+  alternates: { canonical: PRIVACY.ro, languages: languages(PRIVACY) },
 };
 
 export default function Privacy() {
@@ -59,7 +62,7 @@ export default function Privacy() {
         </p>
         <p>
           Alegerea dumneavoastră o păstrăm în browser, ca să nu vă întrebăm la fiecare vizită. O
-          puteți schimba oricând: <CookieButton className={styles.inline} />.
+          puteți schimba oricând: <CookieButton lang="ro" className={styles.inline} />.
         </p>
       </section>
 

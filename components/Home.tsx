@@ -9,23 +9,25 @@ import Requirements from "@/components/Requirements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CallBar from "@/components/CallBar";
+import type { Lang } from "@/lib/copy";
 
-export default function Home() {
+// The one page of the site, in the language it gets; every text is in lib/copy.ts.
+export default function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <Cursor />
-      <Nav />
+      <Nav lang={lang} />
       <main>
-        <Hero />
-        <WhatWeDo />
-        <Gallery />
-        <ReviewsSection />
-        <Pricing />
-        <Requirements />
-        <Contact />
+        <Hero lang={lang} />
+        <WhatWeDo lang={lang} />
+        <Gallery lang={lang} />
+        <ReviewsSection lang={lang} />
+        <Pricing lang={lang} />
+        <Requirements lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <Footer />
-      <CallBar />
+      <Footer lang={lang} />
+      <CallBar lang={lang} />
     </>
   );
 }

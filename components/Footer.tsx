@@ -5,15 +5,18 @@ import styles from "./Footer.module.css";
 import CookieButton from "./CookieButton";
 import { COMPANY, SAL_URL } from "@/lib/company";
 import { CALL_HREF } from "@/lib/contact";
+import { COPY, PRIVACY, type Lang } from "@/lib/copy";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
+  const { footer: t, nav } = COPY[lang];
+
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
         {/* Left col */}
         <div className={styles.colLeft}>
           <Logo variant="full" className={styles.logo} />
-          <p className={styles.tagline}>Apusul, adus la tine.</p>
+          <p className={styles.tagline}>{t.tagline}</p>
         </div>
 
         {/* Right col */}
@@ -25,7 +28,7 @@ export default function Footer() {
                 href={href}
                 className={styles.navLink}
               >
-                {["Servicii", "Prețuri", "Contact"][i]}
+                {[nav.services, nav.prices, nav.contact][i]}
               </a>
             ))}
           </nav>
@@ -35,16 +38,16 @@ export default function Footer() {
       <div className={styles.company}>
         <address className={styles.companyData}>
           <strong>{COMPANY.name}</strong>
-          <span>CUI {COMPANY.cui}, nr. registrul comerțului {COMPANY.register}</span>
-          <span>Sediul social: {COMPANY.office}</span>
+          <span>{t.register(COMPANY.cui, COMPANY.register)}</span>
+          <span>{t.office} {COMPANY.office}</span>
           <span>
-            Telefon: <a href={CALL_HREF}>{COMPANY.phone}</a>
+            {t.phone} <a href={CALL_HREF}>{COMPANY.phone}</a>
           </span>
         </address>
         <a href={SAL_URL} target="_blank" rel="noopener noreferrer" className={styles.sal}>
           <Image
             src="/images/anpc-sal.png"
-            alt="ANPC: soluționarea alternativă a litigiilor"
+            alt={t.sal}
             width={250}
             height={50}
             unoptimized
@@ -54,13 +57,13 @@ export default function Footer() {
 
       <div className={styles.bottom}>
         <span className={styles.copy}>
-          © {new Date().getFullYear()} APUS Wellness & Spa · Munții Apuseni, România
+          © {new Date().getFullYear()} APUS Wellness & Spa · {t.place}
         </span>
         <span className={styles.legal}>
-          <Link href="/confidentialitate" className={styles.legalLink}>
-            Confidențialitate
+          <Link href={PRIVACY[lang]} className={styles.legalLink}>
+            {t.privacy}
           </Link>
-          <CookieButton className={styles.legalLink} />
+          <CookieButton lang={lang} className={styles.legalLink} />
         </span>
       </div>
     </footer>

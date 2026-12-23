@@ -12,6 +12,8 @@
  * Ultima copiere de pe profil: 2026-11-24.
  */
 
+import type { Lang } from "@/lib/copy";
+
 export type Review = {
   stars: 1 | 2 | 3 | 4 | 5;
   /** codul limbii originale: "ro", "hu", "en"… */
@@ -101,8 +103,8 @@ export const reviews: Review[] = [
  *  - Dacă recenzia conține una din propozițiile alese mai jos, apare aceea.
  *  - Altfel se ia singură prima propoziție care încape pe ecran (25–110 caractere),
  *    așa că o recenzie nouă intră în rotație fără altă muncă.
- * Ordinea: întâi cele în română, apoi maghiară, apoi engleză (vizitatorul vede primele
- * 2–3 citate; restul se rotesc dacă rămâne).
+ * Ordinea: întâi cele în limba paginii, apoi cealaltă limbă de aici, apoi engleză
+ * (vizitatorul vede primele 2–3 citate; restul se rotesc dacă rămâne).
  */
 const PREFERRED_SENTENCES = [
   "Mi-au adus jacuzzi-ul chiar acasă și m-am relaxat alături de cei dragi.",
@@ -115,7 +117,7 @@ const PREFERRED_SENTENCES = [
   "The Jacuzzi was fantastic, clean and ready to enjoy.",
 ];
 
-const LANG_ORDER = ["ro", "hu", "en"];
+const LANG_ORDER: Record<Lang, string[]> = { ro: ["ro", "hu", "en"], hu: ["hu", "ro", "en"] };
 
 function heroSentence(text: string): string | null {
   const preferred = PREFERRED_SENTENCES.find((s) => text.includes(s));
@@ -124,20 +126,23 @@ function heroSentence(text: string): string | null {
   return sentences.find((s) => s.length >= 25 && s.length <= 110) ?? null;
 }
 
-const rank = (lang: string) => {
-  const i = LANG_ORDER.indexOf(lang);
-  return i === -1 ? LANG_ORDER.length : i;
+const rank = (order: string[], lang: string) => {
+  const i = order.indexOf(lang);
+  return i === -1 ? order.length : i;
 };
 
-export const heroQuotes: { text: string; name: string }[] = reviews
-  .filter((r) => r.stars === 5)
-  .flatMap((r) => {
-    const text = heroSentence(r.text);
-    return text ? [{ text, name: r.name ?? "Client APUS", lang: r.lang }] : [];
-  })
-  // by language, then the chosen sentences in the order above, then the rest as on Google
-  .sort((a, b) => rank(a.lang) - rank(b.lang) || pick(a.text) - pick(b.text))
-  .map(({ text, name }) => ({ text, name }));
+const quotesFor = (order: string[]): { text: string; name: string }[] =>
+  reviews
+    .filter((r) => r.stars === 5)
+    .flatMap((r) => {
+      const text = heroSentence(r.text);
+      return text ? [{ text, name: r.name ?? "Client APUS", lang: r.lang }] : [];
+    })
+    // by language, then the chosen sentences in the order above, then the rest as on Google
+    .sort((a, b) => rank(order, a.lang) - rank(order, b.lang) || pick(a.text) - pick(b.text))
+    .map(({ text, name }) => ({ text, name }));
+
+export const heroQuotes = { ro: quotesFor(LANG_ORDER.ro), hu: quotesFor(LANG_ORDER.hu) };
 
 function pick(text: string) {
   const i = PREFERRED_SENTENCES.indexOf(text);

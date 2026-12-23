@@ -123,6 +123,8 @@ const ro = {
     ogLocale: "ro_RO",
     schema:
       "Închiriere jacuzzi mobil de 9 persoane în zona Huedin, jud. Cluj: noi livrăm, montăm, umplem cu apă și încălzim cu GPL.",
+    // under the tagline, on the picture a shared link shows
+    share: "Jacuzzi de 9 persoane · apă la 38° · zona Huedin",
   },
   // The first line of the WhatsApp message tells which page the lead came from.
   whatsapp: "Am văzut site-ul. Este liber jacuzziul pe data de ",
@@ -294,6 +296,7 @@ const hu: Copy = {
     ogLocale: "hu_RO",
     schema:
       "Mobil, 9 személyes jacuzzi bérlése Kalotaszegen, Kolozs megyében: mi szállítjuk, felállítjuk, feltöltjük vízzel és gázzal felfűtjük.",
+    share: "9 személyes jacuzzi · 38 fokos víz · Kalotaszeg",
   },
   whatsapp: "Láttam a honlapot. Szabad a jacuzzi ezen a napon: ",
   call: "Hívjatok minket",

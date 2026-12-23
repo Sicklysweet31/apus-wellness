@@ -3,8 +3,19 @@
 import { useEffect, useState } from "react";
 import styles from "./Nav.module.css";
 import Logo from "./Logo";
+import { COPY, HOME, type Lang } from "@/lib/copy";
 
-export default function Nav() {
+// The pages that show the link to the other language. The Romanian one waits for Mark's yes.
+const SWITCH_ON: Lang[] = ["hu"];
+
+export default function Nav({ lang }: { lang: Lang }) {
+  const t = COPY[lang].nav;
+  const other: Lang = lang === "ro" ? "hu" : "ro";
+  const links = [
+    { href: "#servicii", text: t.services },
+    { href: "#preturi", text: t.prices },
+    { href: "#contact", text: t.contact },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -23,14 +34,17 @@ export default function Nav() {
           <Logo variant="nav" />
         </a>
         <ul className={styles.links}>
-          <li><a href="#servicii" className={styles.link}>Servicii</a></li>
-          <li><a href="#preturi" className={styles.link}>Prețuri</a></li>
-          <li><a href="#contact" className={styles.link}>Contact</a></li>
+          {links.map((l) => (
+            <li key={l.href}><a href={l.href} className={styles.link}>{l.text}</a></li>
+          ))}
+          {SWITCH_ON.includes(lang) && (
+            <li><a href={HOME[other]} lang={other} hrefLang={other} className={styles.link}>{t.other}</a></li>
+          )}
         </ul>
         <button
           className={styles.hamburger}
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Deschide meniu"
+          aria-label={t.openMenu}
         >
           <span className={`${styles.bar} ${menuOpen ? styles.barOpen1 : ""}`} />
           <span className={`${styles.bar} ${menuOpen ? styles.barOpen2 : ""}`} />
@@ -44,9 +58,12 @@ export default function Nav() {
           <Logo variant="full" />
         </div>
         <ul className={styles.overlayLinks}>
-          <li><a href="#servicii" className={styles.overlayLink} onClick={closeMenu}>Servicii</a></li>
-          <li><a href="#preturi" className={styles.overlayLink} onClick={closeMenu}>Prețuri</a></li>
-          <li><a href="#contact" className={styles.overlayLink} onClick={closeMenu}>Contact</a></li>
+          {links.map((l) => (
+            <li key={l.href}><a href={l.href} className={styles.overlayLink} onClick={closeMenu}>{l.text}</a></li>
+          ))}
+          {SWITCH_ON.includes(lang) && (
+            <li><a href={HOME[other]} lang={other} hrefLang={other} className={styles.overlayLink}>{t.other}</a></li>
+          )}
         </ul>
       </div>
     </>

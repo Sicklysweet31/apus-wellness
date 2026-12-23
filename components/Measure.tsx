@@ -11,6 +11,7 @@ import {
   sendConsent,
   track,
 } from "@/lib/clarity";
+import { COPY, PRIVACY, type Lang } from "@/lib/copy";
 import styles from "./Measure.module.css";
 
 function readChoice(): string | null {
@@ -40,7 +41,8 @@ function onTap(e: MouseEvent) {
   else if (href.includes("wa.me")) track(`whatsapp_${place}`);
 }
 
-export default function Measure() {
+export default function Measure({ lang }: { lang: Lang }) {
+  const t = COPY[lang].cookies;
   const [live, setLive] = useState(false);
   const [asking, setAsking] = useState(false);
 
@@ -77,20 +79,19 @@ export default function Measure() {
         </Script>
       )}
       {asking && (
-        <div className={styles.banner} role="region" aria-label="Cookie-uri">
+        <div className={styles.banner} role="region" aria-label={t.region}>
           <p className={styles.text}>
-            Folosim cookie-uri ca să vedem cum e folosit site-ul. Le pornim doar
-            dacă sunteți de acord.{" "}
-            <Link href="/confidentialitate" className={styles.more}>
-              Detalii
+            {t.text}{" "}
+            <Link href={PRIVACY[lang]} className={styles.more}>
+              {t.more}
             </Link>
           </p>
           <div className={styles.actions}>
             <button type="button" className={styles.btn} onClick={() => choose(false)}>
-              Refuz
+              {t.no}
             </button>
             <button type="button" className={styles.btn} onClick={() => choose(true)}>
-              Accept
+              {t.yes}
             </button>
           </div>
         </div>

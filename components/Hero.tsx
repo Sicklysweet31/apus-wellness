@@ -5,20 +5,23 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Hero.module.css";
 import heroImg from "@/public/images/hero.jpg";
-import { CALL_HREF, WHATSAPP_HREF } from "@/lib/contact";
+import { CALL_HREF, whatsappHref } from "@/lib/contact";
+import { COPY, type Lang } from "@/lib/copy";
 import { GOOGLE_TOTAL, GOOGLE_AVERAGE, GOOGLE_PROFILE_URL, heroQuotes } from "./reviews";
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const { hero: t, call, write } = COPY[lang];
+  const quotes = heroQuotes[lang];
   const bgRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState(0);
   const still = useReducedMotion();
 
   // One review at a time, a new one every 7 seconds (none when motion is reduced)
   useEffect(() => {
-    if (still || heroQuotes.length < 2) return;
-    const t = window.setInterval(() => setQuote((q) => (q + 1) % heroQuotes.length), 7000);
-    return () => window.clearInterval(t);
-  }, [still]);
+    if (still || quotes.length < 2) return;
+    const timer = window.setInterval(() => setQuote((q) => (q + 1) % quotes.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [still, quotes]);
 
   useEffect(() => {
     const bg = bgRef.current;
@@ -35,7 +38,7 @@ export default function Hero() {
       <div ref={bgRef} className={styles.bg}>
         <Image
           src={heroImg}
-          alt="Jacuzzi-ul APUS acoperit, pe remorcă, între brazi"
+          alt={t.alt}
           fill
           priority
           placeholder="blur"
@@ -53,11 +56,11 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
-          JACUZZI DE ÎNCHIRIAT · ZONA HUEDIN
+          {t.label}
         </motion.span>
 
         <div className={styles.headline}>
-          {["Apusul,", "adus", "la tine."].map((word, i) => (
+          {t.headline.map((word, i) => (
             <motion.span
               key={i}
               className={`${styles.line} ${i === 2 ? styles.lineGold : ""}`}
@@ -76,35 +79,33 @@ export default function Hero() {
           animate={{ y: 0 }}
           transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
         >
-          Un jacuzzi de 9 persoane, adus la casa sau la cabana voastră, pentru seara
-          în care stați toți împreună, fără telefoane. Noi livrăm, montăm, umplem
-          cu apă și încălzim.
+          {t.sub}
         </motion.p>
 
         {/* Plain links, no motion: visible at first paint, even on slow 4G */}
         <div className={styles.actions}>
           <a href={CALL_HREF} className="btn-filled-gold">
-            Sunați-ne
+            {call}
           </a>
           <a
-            href={WHATSAPP_HREF}
+            href={whatsappHref(lang)}
             className="btn-outline-gold"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Scrieți pe WhatsApp
+            {write}
           </a>
         </div>
 
         {/* The price next to the buttons, where the decision happens */}
         <p className={styles.price}>
-          Weekendul: 1.290 lei
+          {t.price}
           <br />
-          sub 145 lei de persoană dacă sunteți 9
+          {t.perPerson}
         </p>
 
         {/* A real review on the first screen; a tap goes to all of them */}
-        {heroQuotes.length > 0 && (
+        {quotes.length > 0 && (
           <div className={styles.quote}>
             <a
               href={GOOGLE_PROFILE_URL}
@@ -113,9 +114,9 @@ export default function Hero() {
               className={styles.proof}
             >
               {GOOGLE_AVERAGE.toFixed(1).replace(".", ",")}{" "}
-              <span className={styles.star} aria-hidden="true">★★★★★</span> · {GOOGLE_TOTAL} recenzii pe Google
+              <span className={styles.star} aria-hidden="true">★★★★★</span> · {t.reviewsCount(GOOGLE_TOTAL)}
             </a>
-            <a href="#testimoniale" className={styles.quoteLink} aria-label="Citește toate recenziile">
+            <a href="#testimoniale" className={styles.quoteLink} aria-label={t.allReviews}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={quote}
@@ -127,9 +128,9 @@ export default function Hero() {
               >
                 <span className={styles.quoteText}>
                   {/* non-breaking hyphen on screen only: "m-am" stays on one line */}
-                  „{heroQuotes[quote].text.replace(/-/g, "‑")}”
+                  „{quotes[quote].text.replace(/-/g, "‑")}”
                 </span>
-                <span className={styles.quoteName}>{heroQuotes[quote].name} · Google</span>
+                <span className={styles.quoteName}>{quotes[quote].name} · Google</span>
               </motion.span>
             </AnimatePresence>
             </a>

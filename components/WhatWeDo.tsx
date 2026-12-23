@@ -2,26 +2,10 @@
 
 import { motion } from "framer-motion";
 import styles from "./WhatWeDo.module.css";
+import { COPY, type Lang } from "@/lib/copy";
 
-const cards = [
-  {
-    number: "01",
-    title: "Ne spuneți data și locul",
-    body: "Ne sunați sau ne scrieți pe WhatsApp. Vă spunem dacă data e liberă și ce trebuie pregătit: un robinet și o priză.",
-  },
-  {
-    number: "02",
-    title: "Noi aducem și încălzim",
-    body: "Nu e un ciubăr pe lemne: e jacuzzi cu GPL, adus, umplut și încălzit de noi, cu apă nouă pentru fiecare grup. Iarna, încălzirea durează 3–4 ore, așa că venim din timp.",
-  },
-  {
-    number: "03",
-    title: "Voi vă bucurați de seară",
-    body: "Stați în apă la 38°, cu jeturile și luminile pornite. Nu puneți pe foc și nu cărați lemne. La final golim apa și strângem tot, fără să lăsăm urme.",
-  },
-];
-
-export default function WhatWeDo() {
+export default function WhatWeDo({ lang }: { lang: Lang }) {
+  const t = COPY[lang].how;
   return (
     <section id="servicii" className={styles.section}>
       <div className={styles.header}>
@@ -32,7 +16,7 @@ export default function WhatWeDo() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          Cum funcționează
+          {t.label}
         </motion.span>
         <motion.h2
           className={styles.title}
@@ -41,14 +25,14 @@ export default function WhatWeDo() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          Ritualul
+          {t.title}
         </motion.h2>
       </div>
 
       <div className={styles.grid}>
-        {cards.map((card, i) => (
+        {t.cards.map((card, i) => (
           <motion.div
-            key={card.number}
+            key={card.title}
             className={styles.card}
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -56,7 +40,7 @@ export default function WhatWeDo() {
             transition={{ duration: 0.7, delay: i * 0.15 }}
             whileHover={{ y: -4 }}
           >
-            <span className={styles.number}>{card.number}</span>
+            <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
             <span className="gold-rule" />
             <h3 className={styles.cardTitle}>{card.title}</h3>
             <p className={styles.cardBody}>{card.body}</p>
