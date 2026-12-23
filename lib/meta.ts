@@ -14,7 +14,7 @@ export function homeMetadata(lang: Lang): Metadata {
   return {
     title: t.title,
     description: t.description,
-    keywords: t.keywords,
+    keywords: [...t.keywords],
     alternates: { canonical: HOME[lang], languages: languages(HOME) },
     openGraph: {
       title: t.ogTitle,

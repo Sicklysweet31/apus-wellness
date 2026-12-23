@@ -3,6 +3,7 @@ import Link from "next/link";
 import CookieButton from "@/components/CookieButton";
 import styles from "@/components/TextPage.module.css";
 import { COMPANY } from "@/lib/company";
+import { CALL_HREF } from "@/lib/contact";
 import { HOME, PRIVACY } from "@/lib/copy";
 import { languages } from "@/lib/meta";
 
@@ -32,7 +33,7 @@ export default function PrivacyHungarian() {
           {COMPANY.cui}, cégjegyzékszám: {COMPANY.register}, székhely: {COMPANY.office}, törzstőke:{" "}
           {COMPANY.capital.replace("lei", "lej")}. A cég felel azokért az adatokért, amelyeket
           elküldtök nekünk. Telefonon és WhatsAppon itt értek el minket:{" "}
-          <a href="tel:+40744244255">+40 744 244 255</a>.
+          <a href={CALL_HREF}>{COMPANY.phone}</a>.
         </p>
       </section>
 

@@ -184,9 +184,14 @@
 
 .btn {
   align-self: stretch;
-  justify-content: center;
   text-align: center;
   margin-top: var(--space-small);
+}
+
+/* The gold button is a flex box, so its text sits left of the middle. Fixed on the Hungarian page;
+   the Romanian one keeps its look until Mark says yes (then: move the line into .btn). */
+:lang(hu) .btn {
+  justify-content: center;
 }
 
 .note {

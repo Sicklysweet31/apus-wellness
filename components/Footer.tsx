@@ -5,10 +5,10 @@ import styles from "./Footer.module.css";
 import CookieButton from "./CookieButton";
 import { COMPANY, SAL_URL } from "@/lib/company";
 import { CALL_HREF } from "@/lib/contact";
-import { COPY, PRIVACY, type Lang } from "@/lib/copy";
+import { COPY, PRIVACY, sections, type Lang } from "@/lib/copy";
 
 export default function Footer({ lang }: { lang: Lang }) {
-  const { footer: t, nav } = COPY[lang];
+  const t = COPY[lang].footer;
 
   return (
     <footer className={styles.footer}>
@@ -22,13 +22,13 @@ export default function Footer({ lang }: { lang: Lang }) {
         {/* Right col */}
         <div className={styles.colRight}>
           <nav className={styles.footerNav}>
-            {["#servicii", "#preturi", "#contact"].map((href, i) => (
+            {sections(lang).map(({ href, text }) => (
               <a
                 key={href}
                 href={href}
                 className={styles.navLink}
               >
-                {[nav.services, nav.prices, nav.contact][i]}
+                {text}
               </a>
             ))}
           </nav>

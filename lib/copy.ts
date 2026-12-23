@@ -1,5 +1,6 @@
-// Every word of the site, in both languages. The page is one; only the words change.
-// `hu` has the same shape as `ro`, so a missing line fails the build.
+// The words of the page, in both languages. The page is one; only the words change.
+// The Romanian words set the shape (see `Shape`): a line or a card that is missing in Hungarian fails the build.
+// The two privacy pages and the 404 page (app/not-found.tsx) keep their own text.
 // Romanian: Mark's approved texts, moved here word for word (2026-12-23).
 
 export type Lang = "ro" | "hu";
@@ -21,7 +22,9 @@ type Plan = {
   ask: string;
 };
 
-const roPlans: Plan[] = [
+type Plans = [Plan, Plan, Plan];
+
+const roPlans: Plans = [
   {
     tier: "featured",
     name: "Weekendul întreg",
@@ -63,7 +66,7 @@ const roPlans: Plan[] = [
   },
 ];
 
-const huPlans: Plan[] = [
+const huPlans: Plans = [
   {
     tier: "featured",
     name: "Az egész hétvége",
@@ -274,13 +277,21 @@ const ro = {
     no: "Refuz",
     yes: "Accept",
   },
-};
+} as const;
 
-export type Copy = typeof ro;
+// The same keys, lists of the same length, functions with the same arguments; the words are free.
+// A tier picks a card's look, so it stays as it is.
+type Shape<T> = T extends string
+  ? T extends Tier ? T : string
+  : T extends (...args: infer A) => string
+    ? (...args: A) => string
+    : { [K in keyof T]: Shape<T[K]> };
+
+export type Copy = Shape<typeof ro>;
 
 const hu: Copy = {
   meta: {
-    title: "Jacuzzi bérlés Kalotaszegen, Kolozs megye | APUS Wellness",
+    title: "Jacuzzibérlés Kalotaszegen, Kolozs megye | APUS Wellness",
     description:
       "9 személyes jacuzzi, házhoz vagy hétvégi házhoz szállítva Kalotaszegen. Nem fatüzelésű dézsa: mi visszük, felállítjuk, feltöltjük vízzel és felfűtjük.",
     keywords: [
@@ -441,3 +452,13 @@ const hu: Copy = {
 };
 
 export const COPY: Record<Lang, Copy> = { ro, hu };
+
+// The sections the menu and the footer link to; the ids are the same on both pages.
+export function sections(lang: Lang): { href: string; text: string }[] {
+  const { nav } = COPY[lang];
+  return [
+    { href: "#servicii", text: nav.services },
+    { href: "#preturi", text: nav.prices },
+    { href: "#contact", text: nav.contact },
+  ];
+}

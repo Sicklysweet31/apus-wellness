@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Nav.module.css";
 import Logo from "./Logo";
-import { COPY, HOME, type Lang } from "@/lib/copy";
+import { COPY, HOME, sections, type Lang } from "@/lib/copy";
 
 // The pages that show the link to the other language. The Romanian one waits for Mark's yes.
 const SWITCH_ON: Lang[] = ["hu"];
@@ -11,10 +11,9 @@ const SWITCH_ON: Lang[] = ["hu"];
 export default function Nav({ lang }: { lang: Lang }) {
   const t = COPY[lang].nav;
   const other: Lang = lang === "ro" ? "hu" : "ro";
-  const links = [
-    { href: "#servicii", text: t.services },
-    { href: "#preturi", text: t.prices },
-    { href: "#contact", text: t.contact },
+  const links: { href: string; text: string; lang?: Lang }[] = [
+    ...sections(lang),
+    ...(SWITCH_ON.includes(lang) ? [{ href: HOME[other], text: t.other, lang: other }] : []),
   ];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,11 +34,8 @@ export default function Nav({ lang }: { lang: Lang }) {
         </a>
         <ul className={styles.links}>
           {links.map((l) => (
-            <li key={l.href}><a href={l.href} className={styles.link}>{l.text}</a></li>
+            <li key={l.href}><a href={l.href} lang={l.lang} hrefLang={l.lang} className={styles.link}>{l.text}</a></li>
           ))}
-          {SWITCH_ON.includes(lang) && (
-            <li><a href={HOME[other]} lang={other} hrefLang={other} className={styles.link}>{t.other}</a></li>
-          )}
         </ul>
         <button
           className={styles.hamburger}
@@ -59,11 +55,8 @@ export default function Nav({ lang }: { lang: Lang }) {
         </div>
         <ul className={styles.overlayLinks}>
           {links.map((l) => (
-            <li key={l.href}><a href={l.href} className={styles.overlayLink} onClick={closeMenu}>{l.text}</a></li>
+            <li key={l.href}><a href={l.href} lang={l.lang} hrefLang={l.lang} className={styles.overlayLink} onClick={closeMenu}>{l.text}</a></li>
           ))}
-          {SWITCH_ON.includes(lang) && (
-            <li><a href={HOME[other]} lang={other} hrefLang={other} className={styles.overlayLink}>{t.other}</a></li>
-          )}
         </ul>
       </div>
     </>
