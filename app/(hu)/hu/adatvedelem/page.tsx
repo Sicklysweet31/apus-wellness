@@ -28,8 +28,8 @@ export default function PrivacyHungarian() {
       <section className={styles.block}>
         <h2>Kik vagyunk</h2>
         <p>
-          A honlap az {COMPANY.name} cégé (APUS Wellness &amp; Spa). Adószám (CUI): {COMPANY.cui},
-          cégjegyzékszám: {COMPANY.register}, székhely: {COMPANY.office}, törzstőke:{" "}
+          A honlap az {COMPANY.name} (APUS Wellness &amp; Spa) tulajdona. Adószám (CUI):{" "}
+          {COMPANY.cui}, cégjegyzékszám: {COMPANY.register}, székhely: {COMPANY.office}, törzstőke:{" "}
           {COMPANY.capital.replace("lei", "lej")}. A cég felel azokért az adatokért, amelyeket
           elküldtök nekünk. Telefonon és WhatsAppon itt értek el minket:{" "}
           <a href="tel:+40744244255">+40 744 244 255</a>.
@@ -40,7 +40,7 @@ export default function PrivacyHungarian() {
         <h2>A foglalási űrlap</h2>
         <p>
           Amikor elkülditek az űrlapot, e-mailben megkapjuk a nevet, a telefonszámot, a helységet és
-          a napot, amelyet beírtatok. Az üzenet a Web3Forms szolgáltatáson keresztül jut el hozzánk.
+          a napot, amelyeket beírtatok. Az üzenet a Web3Forms szolgáltatáson keresztül jut el hozzánk.
           Ezeket az adatokat csak arra használjuk, hogy válaszoljunk nektek, és megszervezzük a
           foglalást.
         </p>
@@ -54,8 +54,8 @@ export default function PrivacyHungarian() {
           Amit az űrlapba írtok, az nem látszik ezeken a felvételeken.
         </p>
         <p>
-          A Clarity csak akkor használ cookie-kat, ha az „Elfogadom” gombra kattintotok. Ha
-          elutasítjátok, csak cookie-k nélküli adatokat gyűjt. A Microsoft ezeket az adatokat a saját{" "}
+          A Clarity csak akkor használ sütiket (cookie-kat), ha az „Elfogadom” gombra kattintotok. Ha
+          elutasítjátok, csak sütik nélküli adatokat gyűjt. A Microsoft ezeket az adatokat a saját{" "}
           <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">
             adatvédelmi nyilatkozata
           </a>{" "}

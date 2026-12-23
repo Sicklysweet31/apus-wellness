@@ -9,11 +9,15 @@ import type { Lang } from "@/lib/copy";
  */
 export default async function ReviewsSection({ lang }: { lang: Lang }) {
   const live = await fetchLiveReviews();
+  const all = live?.reviews ?? reviews;
+  // Pagina maghiară începe cu recenziile în maghiară; cea română păstrează ordinea de pe Google.
+  const ordered =
+    lang === "hu" ? [...all].sort((a, b) => Number(b.lang === "hu") - Number(a.lang === "hu")) : all;
 
   return (
     <Testimonials
       lang={lang}
-      reviews={live?.reviews ?? reviews}
+      reviews={ordered}
       total={live?.total ?? GOOGLE_TOTAL}
       average={live?.average ?? GOOGLE_AVERAGE}
       profileUrl={live?.profileUrl ?? GOOGLE_PROFILE_URL}

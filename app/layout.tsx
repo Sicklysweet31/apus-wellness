@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/lib/fonts"; // here, so that every page gets the fonts, the 404 too
 import { homeMetadata, SITE } from "@/lib/meta";
 
 export const metadata: Metadata = {

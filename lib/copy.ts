@@ -72,7 +72,7 @@ const huPlans: Plan[] = [
     topChip: "Prémium",
     badge: "Fejenként 145 lej alatt, ha kilencen vagytok",
     recommended: [
-      "Valakinek a születésnapja, minden baráttal",
+      "Egy szerettetek születésnapja, az összes baráttal",
       "Egy hétvége a barátokkal, otthon vagy a hétvégi háznál",
       "Az ünnepek otthon",
     ],
@@ -82,26 +82,26 @@ const huPlans: Plan[] = [
       "Friss víz, nálatok töltjük fel",
       "Szállítás, felállítás és összepakolás",
     ],
-    ask: "Láttam a honlapot. Az egész hétvégét szeretném. Szabad ekkor: ",
+    ask: "Láttam a honlapot. Az egész hétvégét szeretném. Szabad a jacuzzi ezen a hétvégén: ",
   },
   {
     tier: "mat",
     name: "Négy nap, hétfőtől csütörtökig",
     price: "990",
     availability: "Hétfő–csütörtök · 4 nap",
-    badge: "190 lejjel többért, mint egy este, négy napig a tiétek.",
-    recommended: ["Munka utáni esték, a családdal"],
-    includes: ["Minden, ami a hétvégében benne van"],
+    badge: "190 lejjel több, mint egy este, és négy napig a tiétek.",
+    recommended: ["Munka utáni esték a családdal"],
+    includes: ["Minden, ami a hétvégénél"],
     ask: "Láttam a honlapot. Négy napot szeretnék, hétfőtől csütörtökig. Szabadok ezek a napok: ",
   },
   {
     tier: "mat",
-    name: "Egy hétköznap este",
+    name: "Egy este hét közben",
     price: "800",
     availability: "Hétfő–csütörtök · 24 óra",
     recommended: ["Meglepetés kettesben", "Születésnap a hét közepén"],
-    includes: ["Minden, ami a hétvégében benne van"],
-    ask: "Láttam a honlapot. Egy hétköznap estét szeretnék, ezen a napon: ",
+    includes: ["Minden, ami a hétvégénél"],
+    ask: "Láttam a honlapot. Egy estét szeretnék hét közben, ezen a napon: ",
   },
 ];
 
@@ -282,7 +282,7 @@ const hu: Copy = {
   meta: {
     title: "Jacuzzi bérlés Kalotaszegen, Kolozs megye | APUS Wellness",
     description:
-      "9 személyes jacuzzi, házhoz vagy a hétvégi házhoz szállítva Kalotaszegen. Nem fatüzelésű dézsa: mi visszük, felállítjuk, feltöltjük vízzel és felfűtjük.",
+      "9 személyes jacuzzi, házhoz vagy hétvégi házhoz szállítva Kalotaszegen. Nem fatüzelésű dézsa: mi visszük, felállítjuk, feltöltjük vízzel és felfűtjük.",
     keywords: [
       "jacuzzi bérlés",
       "jakuzzi bérlés Kolozsvár",
@@ -292,10 +292,10 @@ const hu: Copy = {
       "mobil jacuzzi",
       "APUS Wellness & Spa",
     ],
-    ogTitle: "APUS Wellness & Spa — Házhoz visszük a naplementét.",
+    ogTitle: "APUS Wellness & Spa | Házhoz visszük a naplementét.",
     ogLocale: "hu_RO",
     schema:
-      "Mobil, 9 személyes jacuzzi bérlése Kalotaszegen, Kolozs megyében: mi szállítjuk, felállítjuk, feltöltjük vízzel és gázzal felfűtjük.",
+      "Mobil, 9 személyes jacuzzi bérlése Kalotaszegen, Kolozs megyében: mi szállítjuk, felállítjuk, vízzel feltöltjük és gázzal felfűtjük.",
     share: "9 személyes jacuzzi · 38 fokos víz · Kalotaszeg",
   },
   whatsapp: "Láttam a honlapot. Szabad a jacuzzi ezen a napon: ",
@@ -312,7 +312,7 @@ const hu: Copy = {
     alt: "Az APUS jacuzzi letakarva, utánfutón, fenyők között",
     label: "BÉRELHETŐ JACUZZI · KALOTASZEG",
     headline: ["Házhoz", "visszük", "a naplementét."],
-    sub: "Egy 9 személyes jacuzzi, otthon nálatok vagy a hétvégi házatoknál, arra az estére, amikor mind együtt vagytok, telefonok nélkül. Mi visszük, felállítjuk, feltöltjük vízzel és felfűtjük.",
+    sub: "9 személyes jacuzzi nálatok otthon vagy a hétvégi háznál, arra az estére, amikor mind együtt vagytok, telefon nélkül. Mi visszük, felállítjuk, feltöltjük vízzel és felfűtjük.",
     price: "Egy hétvége: 1290 lej",
     perPerson: "fejenként 145 lej alatt, ha kilencen vagytok",
     reviewsCount: (n) => `${n} Google-értékelés`,
@@ -328,11 +328,11 @@ const hu: Copy = {
       },
       {
         title: "Mi visszük és felfűtjük",
-        body: "Nem fatüzelésű dézsa, hanem gázzal fűtött jacuzzi: mi visszük, mi töltjük fel és mi fűtjük fel, minden társaságnak friss vízzel. Télen a felfűtés 3–4 óra, ezért időben érkezünk.",
+        body: "Nem fatüzelésű dézsa, hanem gázzal fűtött jacuzzi. Mi visszük, feltöltjük és felfűtjük, minden társaságnak friss vízzel. Télen a felfűtés 3–4 óra, ezért jóval korábban érkezünk.",
       },
       {
         title: "Ti élvezitek az estét",
-        body: "38 fokos vízben ültök, mennek a masszázsfúvókák, égnek a fények. Nem kell tűzre raknotok, és nem kell fát hordanotok. A végén leengedjük a vizet, és mindent összepakolunk, nyom nélkül.",
+        body: "38 fokos vízben ültök, mennek a masszázsfúvókák, égnek a fények. Nem kell tüzelnetek, és nem kell fát hordanotok. A végén leengedjük a vizet, és nyom nélkül összepakolunk mindent.",
       },
     ],
   },
@@ -348,7 +348,7 @@ const hu: Copy = {
     chapters: [
       { title: "Az este", line: "Az este többi része a tiétek." },
       { title: "A hely", line: "38 fokos víz, fa és tűz nélkül." },
-      { title: "Az út", line: "Elvisszük, bárhová visz az utatok." },
+      { title: "Az út", line: "Odavisszük, bárhová visz az utatok." },
     ],
     alt: {
       searaAlbastra:
@@ -381,7 +381,7 @@ const hu: Copy = {
     label: "Csomagok",
     title: "Világos árak, meglepetés nélkül.",
     includesAll:
-      "Az árban benne van a szállítás, a felállítás, a gázzal való felfűtés és az összepakolás, Bánffyhunyadtól 30 km-ig.",
+      "Az árban benne van a szállítás, a felállítás, a gázfűtés és az összepakolás, Bánffyhunyadtól 30 km-ig.",
     recommended: "Erre ajánljuk",
     includes: "Benne van",
     ask: "Időpontot kérek",
@@ -394,7 +394,7 @@ const hu: Copy = {
     list: [
       "Sík, legalább 2,40 m széles út a jacuzzi helyéig.",
       "Egy vízcsap: a ti vizetekkel töltjük fel, kb. 1800 literrel.",
-      "Egy sima, 220 V-os konnektor a szivattyúnak, a szűrésnek és a fényeknek.",
+      "Egy sima 220 V-os konnektor a szivattyúnak, a szűrésnek és a fényeknek.",
     ],
     note: "Bánffyhunyadtól 30 km-nél messzebb szállítási díjat is számolunk.",
   },
@@ -402,7 +402,7 @@ const hu: Copy = {
     label: "Kapcsolat",
     title: "Meséljetek az estétekről.",
     sub: ["Csak a nap és a hely kell.", "A többi a mi dolgunk."],
-    orForm: "Vagy hagyjátok meg az adataitokat, és mi hívunk:",
+    orForm: "Vagy hagyjátok meg az adataitokat, és visszahívunk:",
     fields: {
       name: { label: "Név", placeholder: "A nevetek" },
       phone: { label: "Telefon (WhatsApp)", placeholder: "+40 7XX XXX XXX" },
@@ -421,19 +421,19 @@ const hu: Copy = {
     second: "István",
   },
   footer: {
-    tagline: "Házhoz visszük a naplementét.",
+    tagline: "Házhoz visszük a\u00a0naplementét.", // "a" stays with its word when the line breaks
     register: (cui, reg) => `Adószám (CUI): ${cui}, cégjegyzékszám: ${reg}`,
     office: "Székhely:",
     phone: "Telefon:",
     sal: "ANPC: a fogyasztói viták alternatív rendezése",
     place: "Erdélyi-szigethegység, Románia",
     privacy: "Adatvédelem",
-    cookies: "Cookie-beállítások",
+    cookies: "Sütibeállítások",
   },
   bar: { call: "Hívás" },
   cookies: {
-    region: "Cookie-k",
-    text: "Cookie-kat használunk, hogy lássuk, hogyan használják a honlapot. Csak akkor kapcsoljuk be őket, ha beleegyeztek.",
+    region: "Sütik (cookie-k)",
+    text: "Sütikkel (cookie-kkal) nézzük meg, hogyan használják a honlapot. Csak akkor kapcsoljuk be őket, ha beleegyeztek.",
     more: "Részletek",
     no: "Elutasítom",
     yes: "Elfogadom",
