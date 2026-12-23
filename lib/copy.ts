@@ -223,7 +223,6 @@ const ro = {
     recommended: "Recomandat pentru",
     includes: "Include",
     ask: "Întrebați de o dată",
-    note: "Pentru locații la peste 30 km de Huedin se adaugă o taxă de transport.",
     plans: roPlans,
   },
   needs: {
@@ -234,7 +233,6 @@ const ro = {
       "Un robinet: îl umplem cu apa voastră, cam 1.800 de litri.",
       "O priză obișnuită de 220 V, pentru pompă, filtrare și lumini.",
     ],
-    note: "Peste 30 km de Huedin se adaugă o taxă de transport.",
   },
   contact: {
     label: "Contact",
@@ -396,7 +394,6 @@ const hu: Copy = {
     recommended: "Erre ajánljuk",
     includes: "Benne van",
     ask: "Időpontot kérek",
-    note: "Bánffyhunyadtól 30 km-nél messzebb szállítási díjat is számolunk.",
     plans: huPlans,
   },
   needs: {
@@ -407,7 +404,6 @@ const hu: Copy = {
       "Egy vízcsap: a ti vizetekkel töltjük fel, kb. 1800 literrel.",
       "Egy sima 220 V-os konnektor a szivattyúnak, a szűrésnek és a fényeknek.",
     ],
-    note: "Bánffyhunyadtól 30 km-nél messzebb szállítási díjat is számolunk.",
   },
   contact: {
     label: "Kapcsolat",

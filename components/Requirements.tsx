@@ -45,16 +45,6 @@ export default function Requirements({ lang }: { lang: Lang }) {
             </motion.li>
           ))}
         </ol>
-
-        <motion.p
-          className={styles.footnote}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-        >
-          {t.note}
-        </motion.p>
       </div>
     </section>
   );
