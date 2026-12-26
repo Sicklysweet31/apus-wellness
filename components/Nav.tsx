@@ -5,8 +5,8 @@ import styles from "./Nav.module.css";
 import Logo from "./Logo";
 import { COPY, HOME, sections, type Lang } from "@/lib/copy";
 
-// The pages that show the link to the other language. The Romanian one waits for Mark's yes.
-const SWITCH_ON: Lang[] = ["hu"];
+// The pages that show the link to the other language.
+const SWITCH_ON: Lang[] = ["ro", "hu"];
 
 export default function Nav({ lang }: { lang: Lang }) {
   const t = COPY[lang].nav;

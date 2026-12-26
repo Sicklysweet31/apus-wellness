@@ -39,7 +39,7 @@ export default function Privacy() {
       <section className={styles.block}>
         <h2>Formularul de rezervare</h2>
         <p>
-          Când trimiteți formularul, primim pe e-mail numele, telefonul, pachetul, locația și
+          Când trimiteți formularul, primim pe e-mail numele, telefonul, locația și
           perioada pe care le-ați scris. Mesajul ajunge la noi prin serviciul Web3Forms. Folosim
           aceste date doar ca să vă răspundem și să organizăm rezervarea.
         </p>
